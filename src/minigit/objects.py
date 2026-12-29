@@ -1,7 +1,7 @@
 """Content-addressed objects for MiniGit.
 
 MiniGit stores three object types, in Git's own on-disk shape:
-``"<type> <size>\0<payload>"``, identified by the SHA-1 of that
+``"<type> <size>\\0<payload>"``, identified by the SHA-1 of that
 byte string and zlib-compressed as a loose object.  This module only
 knows how to serialise, parse and identify objects; where they live
 on disk is :mod:`minigit.store`'s job.
@@ -9,7 +9,7 @@ on disk is :mod:`minigit.store`'s job.
 Object formats
 --------------
 blob   -- raw file bytes, no interpretation.
-tree   -- one entry per line-free record: ``"<mode> <name>\0"`` followed
+tree   -- one entry per line-free record: ``"<mode> <name>\\0"`` followed
           by the 20 raw bytes of the child object's SHA-1.  Entries are
           sorted by name, so a tree's id is a pure function of its content.
 commit -- text header lines, a blank line, then the message::
@@ -34,7 +34,7 @@ BLOB = "blob"
 TREE = "tree"
 COMMIT = "commit"
 
-# SHA-1 of the empty blob ("blob 0\0") -- the well-known empty-file id.
+# SHA-1 of the empty blob ("blob 0\\0") -- the well-known empty-file id.
 EMPTY_BLOB_ID = "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
 
 
@@ -43,7 +43,7 @@ class ObjectError(ValueError):
 
 
 def object_id(obj_type: str, payload: bytes) -> str:
-    """SHA-1 id of an object: sha1("<type> <size>\0" + payload)."""
+    """SHA-1 id of an object: sha1("<type> <size>\\0" + payload)."""
     header = f"{obj_type} {len(payload)}\0".encode("ascii")
     return hashlib.sha1(header + payload).hexdigest()
 
