@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mini-git-from-scratch"
+version = "1.0.0"
+description = "MiniGit: a version-control system from scratch -- content-addressed blob/tree/commit objects in Git's own format, a staging index, branches, checkout, line diffs from a hand-written LCS, and an fsck that re-hashes every object. Standard library only, fully offline, deterministic (logical clock, never wall time), fictional data only."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+minigit = "minigit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
