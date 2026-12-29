@@ -4,7 +4,7 @@ A MiniGit repository is a directory containing a ``.minigit/``
 directory with this layout::
 
     .minigit/
-        HEAD                  "ref: refs/heads/main\n"
+        HEAD                  "ref: refs/heads/main\\n"
         clock                 next logical-clock value (an integer)
         index                 JSON: {path: {"sha": ..., "mode": "100644"}}
         objects/xx/yyyy...     loose zlib objects
